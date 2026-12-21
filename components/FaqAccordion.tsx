@@ -24,8 +24,8 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             key={idx}
             className={`rounded-xl border transition-all duration-300 overflow-hidden ${
               isOpen
-                ? "bg-[#1D1417]/90 border-[#D9967F]/40 shadow-glow"
-                : "bg-[#140E10]/60 border-[rgba(232,180,160,0.15)] hover:border-[rgba(232,180,160,0.3)]"
+                ? "bg-[#1E1710]/95 border-[#D4AF6A]/50 shadow-glow"
+                : "bg-[#140F0A]/75 border-[rgba(212,175,106,0.2)] hover:border-[rgba(212,175,106,0.4)]"
             }`}
           >
             <button
@@ -33,21 +33,21 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
               className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 transition-colors"
               aria-expanded={isOpen}
             >
-              <span className="font-display text-lg sm:text-xl text-[#FBF3EE] font-medium">
+              <span className="font-display text-lg sm:text-xl text-[#FBF6EE] font-medium">
                 {item.question}
               </span>
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center border transition-transform duration-300 shrink-0 ${
                   isOpen
-                    ? "rotate-180 bg-[#D9967F] text-[#0B0809] border-[#D9967F]"
-                    : "bg-transparent text-[#CDBBB3] border-[rgba(232,180,160,0.2)]"
+                    ? "rotate-180 bg-[#D4AF6A] text-[#0C0A07] border-[#D4AF6A]"
+                    : "bg-transparent text-[#D9CBBF] border-[rgba(212,175,106,0.25)]"
                 }`}
               >
                 <ChevronDown className="w-4 h-4" />
               </div>
             </button>
             {isOpen && (
-              <div className="px-6 pb-6 text-sm text-[#CDBBB3] leading-relaxed animate-in fade-in duration-200 border-t border-[rgba(232,180,160,0.08)] pt-4">
+              <div className="px-6 pb-6 text-sm text-[#D9CBBF] leading-relaxed animate-in fade-in duration-200 border-t border-[rgba(212,175,106,0.12)] pt-4">
                 {item.answer}
               </div>
             )}

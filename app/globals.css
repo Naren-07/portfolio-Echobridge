@@ -3,41 +3,47 @@
 @tailwind utilities;
 
 :root {
-  /* Dark Cinematic Base */
-  --bg-0: #0B0809;       /* Near-black, warm obsidian */
-  --bg-1: #140E10;       /* Section alternate */
-  --bg-2: #1D1417;       /* Surface cards */
-  --line: rgba(232, 180, 160, 0.18);
+  /* Rich Cinematic Golden-Obsidian Base */
+  --bg-0: #0C0A07;       /* Deep warm espresso obsidian */
+  --bg-1: #140F0A;       /* Warm dark golden walnut */
+  --bg-2: #1E1710;       /* Burnished golden-brown surface */
+  --bg-card: rgba(22, 17, 12, 0.78);
+  --line: rgba(212, 175, 106, 0.22); /* Champagne gold border lines */
+  --line-strong: rgba(212, 175, 106, 0.45);
 
-  /* Rose Gold & Champagne Accent Family */
-  --rose-100: #F8E4DA;   /* Highlight / light text */
-  --rose-300: #EBC2B0;   /* Champagne rose */
-  --rose-500: #D9967F;   /* Primary accent */
-  --rose-600: #B76E79;   /* Deep rose gold */
-  --gold-400: #D4AF6A;   /* Brand emblem gold */
-  --gold-600: #A9762F;
+  /* Gold & Champagne Accent Family */
+  --gold-100: #FFF6E5;   /* Highlight text / luminous champagne */
+  --gold-200: #FCE6B8;   /* Light champagne */
+  --gold-300: #F5D38A;   /* Bright gold */
+  --gold-400: #D4AF6A;   /* Brand emblem classic gold */
+  --gold-500: #C2984B;   /* Deep rich gold */
+  --gold-600: #A9762F;   /* Burnished bronze-gold */
+  --gold-700: #7A531C;   /* Deep molten amber */
+
+  /* Backward Compatibility: Map rose tokens directly to golden spectrum */
+  --rose-100: #FFF6E5;
+  --rose-300: #FCE6B8;
+  --rose-400: #F5D38A;
+  --rose-500: #D4AF6A;
+  --rose-600: #B88E44;
 
   /* Typography Colors */
-  --text-hi: #FBF3EE;    /* Crisp primary text */
-  --text-mid: #CDBBB3;   /* Secondary descriptive text */
-  --text-low: #8C7A74;   /* Muted captions & borders */
+  --text-hi: #FBF6EE;    /* Crisp bright warm text */
+  --text-mid: #D9CBBF;   /* Clear readable secondary text */
+  --text-low: #9E8D7F;   /* Muted warm captions */
 
   /* Gradients */
-  --grad-rose: linear-gradient(135deg, #F1CDBE 0%, #D9967F 45%, #B76E79 100%);
-  --grad-gold: linear-gradient(135deg, #F2D58E 0%, #D4AF6A 50%, #A9762F 100%);
-  --glow-rose: 0 0 35px rgba(217, 150, 127, 0.25);
-  --glow-gold: 0 0 30px rgba(212, 175, 106, 0.28);
-}
+  --grad-gold: linear-gradient(135deg, #FFF6E5 0%, #F5D38A 32%, #D4AF6A 68%, #A9762F 100%);
+  --grad-gold-btn: linear-gradient(135deg, #FCE6B8 0%, #D4AF6A 50%, #B88E44 100%);
+  --grad-rose-gold: linear-gradient(135deg, #FFF6E5 0%, #F5D38A 32%, #D4AF6A 68%, #A9762F 100%);
+  --glow-gold: 0 0 35px rgba(212, 175, 106, 0.35);
+  --glow-gold-lg: 0 0 70px rgba(212, 175, 106, 0.25);
 
-/* Light/Cream Surface Variant for Founder & Story teardowns */
-[data-surface="cream"] {
-  --bg-0: #FBF3EC;
-  --bg-1: #F5E8DD;
-  --bg-2: #FFFFFF;
-  --line: rgba(183, 110, 121, 0.22);
-  --text-hi: #2B1A14;
-  --text-mid: #6B5249;
-  --text-low: #9A8379;
+  /* Header Layout Tokens */
+  --nav-gap: 24px;
+  --cta-gap: 16px;
+  --btn-h: 44px;
+  --btn-px: 22px;
 }
 
 html {
@@ -55,30 +61,134 @@ body {
   position: relative;
 }
 
-/* Custom Scrollbar */
+/* Ambient Golden Aura Background Lighting (Base Vignette) */
+.golden-ambient-aura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(212, 175, 106, 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 85% 55%, rgba(184, 142, 68, 0.1), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 15% 85%, rgba(245, 211, 138, 0.08), transparent 70%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 60%, rgba(12, 10, 7, 0.8) 100%);
+}
+
+/* Subtle Animated Floating Golden Blurred Orbs Keyframes */
+@keyframes goldenDrift1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  33% {
+    transform: translate3d(60px, -40px, 0) scale(1.12);
+    opacity: 0.32;
+  }
+  66% {
+    transform: translate3d(-35px, 45px, 0) scale(0.95);
+    opacity: 0.20;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+}
+
+@keyframes goldenDrift2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(-70px, 55px, 0) scale(0.92);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.18;
+  }
+}
+
+@keyframes goldenDrift3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.16;
+  }
+  40% {
+    transform: translate3d(55px, -35px, 0) scale(1.14);
+    opacity: 0.24;
+  }
+  80% {
+    transform: translate3d(-40px, -45px, 0) scale(1.02);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.16;
+  }
+}
+
+@keyframes goldenDrift4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(45px, -50px, 0) scale(1.1);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.16;
+  }
+}
+
+@keyframes goldenPulse {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.26;
+    transform: scale(1.1);
+  }
+}
+
+.animate-golden-drift-1 {
+  animation: goldenDrift1 22s infinite ease-in-out;
+}
+.animate-golden-drift-2 {
+  animation: goldenDrift2 28s infinite ease-in-out;
+}
+.animate-golden-drift-3 {
+  animation: goldenDrift3 32s infinite ease-in-out;
+}
+.animate-golden-drift-4 {
+  animation: goldenDrift4 26s infinite ease-in-out;
+}
+.animate-golden-pulse {
+  animation: goldenPulse 14s infinite ease-in-out;
+}
+
+/* Custom Scrollbar in Warm Gold */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0809;
+  background: #0C0A07;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A1C20;
+  background: #2B2117;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D9967F;
+  background: #D4AF6A;
 }
 
-/* Metallic Text Gradients */
-.gold-gradient-text {
-  background: var(--grad-gold);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
+/* Metallic Golden Text Gradients */
+.gold-gradient-text,
 .rose-gradient-text {
-  background: var(--grad-rose);
+  background: var(--grad-gold);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -96,9 +206,9 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Glassmorphism Cards */
+/* Glassmorphism Cards with Warm Golden Tint */
 .glass-card {
-  background: rgba(29, 20, 23, 0.65);
+  background: rgba(24, 18, 12, 0.76);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--line);
@@ -108,31 +218,9 @@ body {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-card-hover:hover {
-  border-color: rgba(217, 150, 127, 0.45);
-  box-shadow: 0 10px 40px rgba(217, 150, 127, 0.12);
+  border-color: rgba(212, 175, 106, 0.55);
+  box-shadow: 0 10px 40px rgba(212, 175, 106, 0.2);
   transform: translateY(-3px);
-}
-
-/* Subtle Shimmer Animation */
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
-}
-
-.shimmer-sweep {
-  position: relative;
-  overflow: hidden;
-}
-.shimmer-sweep::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-  transform: skewX(-20deg);
-  animation: shimmer 6s infinite;
 }
 
 /* Ticker Animations */

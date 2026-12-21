@@ -29,19 +29,19 @@ export default function VideoModal({ isOpen, onClose, videoUrl, title }: VideoMo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0B0809]/95 backdrop-blur-xl animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0C0A07]/95 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`Playing video: ${title}`}
     >
       <div
-        className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-[rgba(217,150,127,0.3)] shadow-2xl"
+        className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-[rgba(212,175,106,0.35)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-[#D9967F] text-[#FBF3EE] hover:text-[#0B0809] flex items-center justify-center transition-all duration-200 border border-[rgba(232,180,160,0.3)]"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-[#D4AF6A] text-[#FBF6EE] hover:text-[#0C0A07] flex items-center justify-center transition-all duration-200 border border-[rgba(212,175,106,0.3)]"
           aria-label="Close video player"
         >
           <X className="w-5 h-5" />
