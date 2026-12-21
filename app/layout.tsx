@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import CanvasParticles from "@/components/CanvasParticles";
+import AmbientGoldenBackground from "@/components/AmbientGoldenBackground";
 import Loader from "@/components/Loader";
 
 const cormorant = Cormorant_Garamond({
@@ -73,6 +74,7 @@ export default function RootLayout({
     >
       <body className="bg-[#0C0A07] text-[#FBF6EE] antialiased selection:bg-[#D4AF6A] selection:text-[#0C0A07]">
         <div className="golden-ambient-aura" aria-hidden="true" />
+        <AmbientGoldenBackground />
         <div className="film-grain" aria-hidden="true" />
         <CanvasParticles />
         <Loader />

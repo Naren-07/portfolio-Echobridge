@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, Play, Sparkles, Globe, Mic, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { getFeaturedProjects, getServices, getStudioData, getPartners, getFaqs, getLanguages } from "@/lib/data";
 import FaqAccordion from "@/components/FaqAccordion";
-import GoldenIndiaMap from "@/components/GoldenIndiaMap";
+import GoldenWorldMap from "@/components/GoldenWorldMap";
 import PartnersSection from "@/components/PartnersSection";
 
 import { getOrganizationJsonLd, getFaqJsonLd } from "@/lib/seo";
@@ -31,26 +31,26 @@ export default function HomePage() {
       />
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-20 px-5 sm:px-8 overflow-hidden">
-        {/* Ambient background glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#D9967F]/15 via-[#D4AF6A]/10 to-transparent blur-[120px] pointer-events-none" />
+        {/* Ambient background golden glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#F5D38A]/20 via-[#D4AF6A]/12 to-transparent blur-[120px] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto text-center relative z-10 flex flex-col items-center">
           {/* Top mono indicator */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1D1417]/90 border border-[rgba(232,180,160,0.25)] mb-8 shadow-glow">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D9967F]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1E1710]/90 border border-[rgba(212,175,106,0.3)] mb-8 shadow-glow">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF6A] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D4AF6A]">
               REC · GLOBAL VOICE & AI PRODUCTION
             </span>
           </div>
 
           {/* Main H1 Headline */}
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl text-[#FBF3EE] font-normal leading-[1.05] tracking-tight max-w-5xl mb-6">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl text-[#FBF6EE] font-normal leading-[1.05] tracking-tight max-w-5xl mb-6">
             Bridging Stories <br className="hidden sm:inline" />
-            <span className="rose-gradient-text italic font-serif">Across Worlds.</span>
+            <span className="gold-gradient-text italic font-serif">Across Worlds.</span>
           </h1>
 
           {/* Subheading */}
-          <p className="font-sans text-base sm:text-xl text-[#CDBBB3] max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+          <p className="font-sans text-base sm:text-xl text-[#D9CBBF] max-w-2xl mx-auto leading-relaxed mb-10 font-light">
             AI-powered content, localization, and broadcast-certified voice production — so your story resonates with native impact everywhere.
           </p>
 
@@ -58,28 +58,28 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row items-center gap-4 mb-16">
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-semibold tracking-wider text-[#0B0809] bg-gradient-to-r from-[#F1CDBE] via-[#D9967F] to-[#B76E79] shadow-glow hover:scale-105 transition-all duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88E44] shadow-glow hover:scale-105 transition-all duration-300"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/work"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wider text-[#FBF3EE] border border-[rgba(232,180,160,0.3)] hover:border-[#D9967F] hover:bg-[#1D1417] transition-all duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wider text-[#FBF6EE] border border-[rgba(212,175,106,0.35)] hover:border-[#D4AF6A] hover:bg-[#1E1710] transition-all duration-300"
             >
-              <Play className="w-4 h-4 text-[#D9967F] fill-current" />
+              <Play className="w-4 h-4 text-[#D4AF6A] fill-current" />
               <span>Explore Selected Work</span>
             </Link>
           </div>
 
           {/* Key Metric Snapshot */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12 pt-10 border-t border-[rgba(232,180,160,0.12)] w-full max-w-4xl">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12 pt-10 border-t border-[rgba(212,175,106,0.18)] w-full max-w-4xl">
             {studio.stats.map((s, idx) => (
               <div key={idx} className="flex flex-col items-center">
                 <span className="font-display text-3xl sm:text-4xl font-semibold gold-gradient-text">
                   {s.value}
                 </span>
-                <span className="font-mono text-xs uppercase tracking-wider text-[#8C7A74] mt-1 text-center">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#9E8D7F] mt-1 text-center">
                   {s.label}
                 </span>
               </div>
@@ -89,9 +89,9 @@ export default function HomePage() {
       </section>
 
       {/* 2. GENRE MARQUEE SECTION */}
-      <section className="py-12 bg-[#140E10] border-y border-[rgba(232,180,160,0.12)] overflow-hidden">
+      <section className="py-12 bg-[#140F0A] border-y border-[rgba(212,175,106,0.18)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 mb-6 text-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#8C7A74]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#9E8D7F]">
             GENRES · STORYTELLING · AUDIO & VISUAL ADAPTATION
           </span>
         </div>
@@ -115,9 +115,9 @@ export default function HomePage() {
             ].map((genre, i) => (
               <div
                 key={i}
-                className="px-6 py-3 rounded-full bg-[#1D1417] border border-[rgba(232,180,160,0.18)] whitespace-nowrap text-xs font-mono tracking-widest text-[#FBF3EE] flex items-center gap-3 shrink-0"
+                className="px-6 py-3 rounded-full bg-[#1E1710] border border-[rgba(212,175,106,0.22)] whitespace-nowrap text-xs font-mono tracking-widest text-[#FBF6EE] flex items-center gap-3 shrink-0"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#D9967F]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF6A]" />
                 <span>{genre}</span>
               </div>
             ))}
@@ -125,7 +125,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. FOUNDER & STUDIO PHILOSOPHY (MATCHING GOLDEN OBSIDIAN) */}
+      {/* 3. FOUNDER & STUDIO PHILOSOPHY */}
       <section className="py-24 px-5 sm:px-8 bg-gradient-to-b from-[#120E0A] via-[#16110D] to-[#0C0A07] border-y border-[rgba(212,175,106,0.2)] relative overflow-hidden">
         {/* Subtle ambient gold radial backdrop */}
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(212,175,106,0.08)_0%,transparent_70%)] pointer-events-none" />
@@ -183,7 +183,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
 
       {/* 4. SERVICES SNAPSHOT */}
       <section className="py-24 px-5 sm:px-8 bg-[#0C0A07]">
@@ -243,26 +242,25 @@ export default function HomePage() {
                 </Link>
               </div>
             ))}
-
           </div>
         </div>
       </section>
 
       {/* 5. SELECTED WORK HORIZONTAL RAIL */}
-      <section className="py-24 px-5 sm:px-8 bg-[#140E10] border-t border-[rgba(232,180,160,0.12)]">
+      <section className="py-24 px-5 sm:px-8 bg-[#140F0A] border-t border-[rgba(212,175,106,0.18)]">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D9967F] block mb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D4AF6A] block mb-2">
                 ✦ Portfolio Showcase
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl text-[#FBF3EE] font-normal">
+              <h2 className="font-display text-4xl sm:text-5xl text-[#FBF6EE] font-normal">
                 Stories Carried Across Borders
               </h2>
             </div>
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D9967F] hover:text-[#F8E4DA] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D4AF6A] hover:text-[#F8E3B6] transition-colors"
             >
               <span>View Full Archive ({featuredWork.length})</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -273,7 +271,7 @@ export default function HomePage() {
             {featuredWork.slice(0, 4).map((project) => (
               <div
                 key={project.id}
-                className="group relative rounded-2xl overflow-hidden bg-[#1D1417] border border-[rgba(232,180,160,0.18)] hover:border-[#D9967F]/60 transition-all duration-300"
+                className="group relative rounded-2xl overflow-hidden bg-[#1E1710] border border-[rgba(212,175,106,0.2)] hover:border-[#D4AF6A]/60 transition-all duration-300 shadow-glow"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
                   <Image
@@ -282,30 +280,30 @@ export default function HomePage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1D1417] via-black/40 to-transparent" />
-                  <div className="absolute top-4 left-4 z-10 bg-[#0B0809]/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-[#FBF3EE] border border-[rgba(232,180,160,0.2)]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E1710] via-black/40 to-transparent" />
+                  <div className="absolute top-4 left-4 z-10 bg-[#0C0A07]/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-[#FBF6EE] border border-[rgba(212,175,106,0.25)]">
                     {project.category} · {project.format}
                   </div>
                 </div>
 
                 <div className="p-6">
-                  <div className="flex items-center justify-between text-xs font-mono text-[#8C7A74] mb-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#9E8D7F] mb-2">
                     <span>{project.client}</span>
                     <span>{project.platform}</span>
                   </div>
-                  <h3 className="font-display text-2xl text-[#FBF3EE] font-medium group-hover:text-[#D9967F] transition-colors mb-2">
+                  <h3 className="font-display text-2xl text-[#FBF6EE] font-medium group-hover:text-[#D4AF6A] transition-colors mb-2">
                     {project.title}
                   </h3>
-                  <p className="text-xs text-[#CDBBB3] line-clamp-2 leading-relaxed mb-4">
+                  <p className="text-xs text-[#D9CBBF] line-clamp-2 leading-relaxed mb-4">
                     {project.description}
                   </p>
-                  <div className="flex items-center justify-between pt-4 border-t border-[rgba(232,180,160,0.1)]">
-                    <span className="text-xs font-mono text-[#D9967F]">
+                  <div className="flex items-center justify-between pt-4 border-t border-[rgba(212,175,106,0.15)]">
+                    <span className="text-xs font-mono text-[#D4AF6A]">
                       {project.languages.join(" · ")}
                     </span>
                     <Link
                       href={`/work/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-xs text-[#FBF3EE] group-hover:text-[#D9967F] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs text-[#FBF6EE] group-hover:text-[#D4AF6A] transition-colors"
                     >
                       <span>Read Case Study</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -333,9 +331,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Golden Map of India Component */}
+          {/* Golden Interactive World Map Component */}
           <div className="mb-14">
-            <GoldenIndiaMap />
+            <GoldenWorldMap />
           </div>
 
           {/* Language Cards Quick Grid */}
@@ -358,7 +356,7 @@ export default function HomePage() {
           <div className="text-center mt-10">
             <Link
               href="/languages"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88728] shadow-glow hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88E44] shadow-glow hover:scale-105 transition-all"
             >
               <Globe className="w-4 h-4" />
               <span>Explore All 20+ Dialects & World Map</span>
@@ -370,15 +368,14 @@ export default function HomePage() {
       {/* 7. PARTNERS ECOSYSTEM WITH ANIMATED LOGOS */}
       <PartnersSection />
 
-
       {/* 8. FAQ ACCORDION SECTION */}
-      <section className="py-24 px-5 sm:px-8 bg-[#0B0809]">
+      <section className="py-24 px-5 sm:px-8 bg-[#0C0A07]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D9967F] block mb-2">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D4AF6A] block mb-2">
               ✦ Producer & Client Inquiries
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl text-[#FBF3EE] font-normal">
+            <h2 className="font-display text-4xl sm:text-5xl text-[#FBF6EE] font-normal">
               Frequently Asked Questions
             </h2>
           </div>
@@ -387,21 +384,21 @@ export default function HomePage() {
       </section>
 
       {/* 9. BOTTOM CTA BAND */}
-      <section className="py-24 px-5 sm:px-8 bg-gradient-to-b from-[#140E10] to-[#0B0809] border-t border-[rgba(232,180,160,0.15)] text-center relative overflow-hidden">
+      <section className="py-24 px-5 sm:px-8 bg-gradient-to-b from-[#140F0A] to-[#0C0A07] border-t border-[rgba(212,175,106,0.2)] text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D9967F] mb-4">
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D4AF6A] mb-4">
             ✦ Fast-Track Your Production
           </span>
-          <h2 className="font-display text-4xl sm:text-6xl text-[#FBF3EE] font-normal mb-6">
+          <h2 className="font-display text-4xl sm:text-6xl text-[#FBF6EE] font-normal mb-6">
             Have a series, commercial, or channel to localize?
           </h2>
-          <p className="text-[#CDBBB3] max-w-xl text-base mb-10 leading-relaxed font-sans">
+          <p className="text-[#D9CBBF] max-w-xl text-base mb-10 leading-relaxed font-sans">
             Submit your project parameters through our interactive brief form or connect directly with our founder.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <Link
               href="/contact"
-              className="px-8 py-4 rounded-full text-sm font-semibold tracking-wider text-[#0B0809] bg-gradient-to-r from-[#F1CDBE] via-[#D9967F] to-[#B76E79] shadow-glow hover:scale-105 transition-all"
+              className="px-8 py-4 rounded-full text-sm font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88E44] shadow-glow hover:scale-105 transition-all"
             >
               Start Interactive Brief
             </Link>
@@ -409,9 +406,9 @@ export default function HomePage() {
               href="https://wa.me/918377086807"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-full text-sm font-medium tracking-wider text-[#FBF3EE] border border-[rgba(232,180,160,0.3)] hover:border-[#D9967F] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-full text-sm font-medium tracking-wider text-[#FBF6EE] border border-[rgba(212,175,106,0.3)] hover:border-[#D4AF6A] hover:bg-[#1E1710] transition-all"
             >
-              <MessageCircle className="w-4 h-4 text-[#D9967F]" />
+              <MessageCircle className="w-4 h-4 text-[#D4AF6A]" />
               <span>WhatsApp +91 8377086807</span>
             </a>
           </div>

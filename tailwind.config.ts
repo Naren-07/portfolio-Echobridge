@@ -22,8 +22,13 @@ const config: Config = {
           600: "var(--rose-600)",
         },
         gold: {
+          100: "var(--gold-100)",
+          200: "var(--gold-200)",
+          300: "var(--gold-300)",
           400: "var(--gold-400)",
+          500: "var(--gold-500)",
           600: "var(--gold-600)",
+          700: "var(--gold-700)",
         },
         text: {
           hi: "var(--text-hi)",
@@ -38,8 +43,9 @@ const config: Config = {
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px rgba(217, 150, 127, 0.25)",
-        goldglow: "0 0 35px rgba(212, 175, 106, 0.3)",
+        glow: "0 0 35px rgba(212, 175, 106, 0.32)",
+        goldglow: "0 0 45px rgba(212, 175, 106, 0.4)",
+        goldglowlg: "0 0 70px rgba(212, 175, 106, 0.25)",
       },
     },
   },
